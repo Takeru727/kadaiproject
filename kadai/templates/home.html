@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>トップページ</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>トップページ</h1>
+
+    <ul class="main-list">
+        <li><a class="btn" href="{% url 'student_add' %}">学生登録</a></li>
+        <li><a class="btn" href="{% url 'score_add' %}">得点入力</a></li>
+        <li>得点確認
+            <ul class="sub-list">
+                <li>学生別:
+                    <ul>
+                        {% for student in students %}
+                        <li><a href="{% url 'score_student' student.id %}">{{ student.name }}</a></li>
+                        {% empty %}
+                        <li>学生が登録されていません</li>
+                        {% endfor %}
+                    </ul>
+                </li>
+                <li>科目別:
+                    <ul>
+                        {% for subject in subjects %}
+                        <li><a href="{% url 'score_subject' subject.id %}">{{ subject.name }}</a></li>
+                        {% empty %}
+                        <li>科目が登録されていません</li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li><a class="btn" href="{% url 'contact' %}">問い合わせ</a></li>
+    </ul>
+</body>
+</html>

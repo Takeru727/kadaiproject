@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>問い合わせフォーム</title>
+</head>
+<body>
+
+<h1>問い合わせフォーム</h1>
+
+{% if message %}
+<p style="color: green;">{{ message }}</p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <label>名前：</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>メール：</label><br>
+    <input type="email" name="email" required><br><br>
+
+    <label>内容：</label><br>
+    <textarea name="message" required rows="5" cols="40"></textarea><br><br>
+
+    <button type="submit">送信</button>
+</form>
+<a href="{% url 'home' %}" class="home-btn">ホームへ戻る</a>
+</body>
+</html>
